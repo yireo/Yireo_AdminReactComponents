@@ -62,6 +62,14 @@ class CustomerLabelTest extends AbstractBackendController
         $this->assertStringNotContainsString('customer@example.com', (string)$this->getResponse()->getBody());
     }
 
+    public function testPostRequestIsRejected(): void
+    {
+        $this->getRequest()->setMethod('POST')->setParam('id', 1);
+        $this->dispatch($this->uri);
+
+        $this->assertNotSame(200, $this->getResponse()->getHttpResponseCode());
+    }
+
     public function testReturnsEmptyDataForNonNumericId(): void
     {
         $this->getRequest()->setMethod('GET')->setParam('id', 'abc');

@@ -58,6 +58,38 @@ class CustomerSearchTest extends AbstractBackendController
     /**
      * @magentoDataFixture Magento/Customer/_files/customer.php
      */
+    public function testSearchByFirstnameReturnsCustomerData(): void
+    {
+        $this->getRequest()->setMethod('GET')->setParams(['search' => 'John']);
+        $this->dispatch($this->uri);
+
+        $data = json_decode((string)$this->getResponse()->getBody(), true);
+        $this->assertCount(1, $data);
+        $this->assertSame(
+            ['id', 'label', 'name', 'email', 'group_id', 'group_label', 'website_id', 'website_label'],
+            array_keys($data[0])
+        );
+        $this->assertSame('customer@example.com', $data[0]['email']);
+        $this->assertStringContainsString('John', $data[0]['name']);
+        $this->assertSame('General', $data[0]['group_label']);
+        $this->assertSame('Main Website', $data[0]['website_label']);
+        $this->assertSame($data[0]['name'] . ' (customer@example.com)', $data[0]['label']);
+    }
+
+    /**
+     * @magentoDataFixture Magento/Customer/_files/customer.php
+     */
+    public function testSearchWithUnknownWordReturnsNothing(): void
+    {
+        $this->getRequest()->setMethod('GET')->setParams(['search' => 'doesnotexist']);
+        $this->dispatch($this->uri);
+
+        $this->assertSame([], json_decode((string)$this->getResponse()->getBody(), true));
+    }
+
+    /**
+     * @magentoDataFixture Magento/Customer/_files/customer.php
+     */
     public function testWildcardsAreTreatedLiterally(): void
     {
         $this->getRequest()->setMethod('GET')->setParams(['search' => '%%']);
