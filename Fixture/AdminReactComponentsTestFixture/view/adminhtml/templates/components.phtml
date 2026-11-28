@@ -1,0 +1,38 @@
+<?php declare(strict_types=1);
+
+use Magento\Backend\Block\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+$fields = [
+    'customer_id' => 'CustomerSearch',
+    'product_id' => 'ProductSearch',
+    'order_id' => 'OrderSearch',
+];
+
+$components = [];
+foreach ($fields as $fieldName => $reactComponent) {
+    $components['yireo_react_fixture_' . $fieldName] = [
+        'component' => 'Yireo_AdminReactComponentsTestFixture/js/react-field',
+        'elementId' => 'yireo-react-' . $fieldName,
+        'reactComponentPath' => $reactComponent,
+        'reactProps' => ['fieldName' => $fieldName],
+    ];
+}
+?>
+<?php foreach ($fields as $fieldName => $reactComponent): ?>
+    <fieldset class="admin__fieldset" data-yireo-react-field="<?= $escaper->escapeHtmlAttr($fieldName) ?>">
+        <legend class="admin__legend"><span><?= $escaper->escapeHtml($reactComponent) ?></span></legend>
+        <div data-bind="scope: '<?= $escaper->escapeHtmlAttr('yireo_react_fixture_' . $fieldName) ?>'">
+            <!-- ko template: getTemplate() --><!-- /ko -->
+        </div>
+    </fieldset>
+<?php endforeach; ?>
+<script type="text/x-magento-init">
+    <?= /* @noEscape */ json_encode(
+        ['*' => ['Magento_Ui/js/core/app' => ['components' => $components]]],
+        JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR
+    ) ?>
+</script>

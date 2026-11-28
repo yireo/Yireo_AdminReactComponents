@@ -8,3 +8,5 @@
 /.eslintrc.js export-ignore
 /.gitignore export-ignore
 /.gitattributes export-ignore
+/hersir-additional.sh export-ignore
+/Fixture export-ignore

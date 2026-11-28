@@ -1,0 +1,5 @@
+{
+  "paths": {
+    "@yireo-admin-react-components/*": ["lib/*"]
+  }
+}
