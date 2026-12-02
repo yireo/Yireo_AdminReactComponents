@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.8] - 02 December 2026
+### Added
+- Security advisory YIREO-ADMIN-REACT-COMPONENTS-2026-001 for the unauthenticated customer data disclosure fixed in 1.0.6
+
+### Changed
+- Declare ext-json and ext-pcre as development requirements in composer.json
+
 ## [1.0.7] - 24 November 2026
 ### Security
 - Limit the CustomerLabel AJAX response to id and label
