@@ -10,3 +10,4 @@
 /.gitattributes export-ignore
 /hersir-additional.sh export-ignore
 /Fixture export-ignore
+/.yireo-extension-checker.json export-ignore
